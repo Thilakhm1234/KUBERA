@@ -62,7 +62,6 @@ async def rollback_migration(conn, version: str):
     try:
         await conn.execute(sql)
         
-        # Remove from schema_version
         await conn.execute(
             "DELETE FROM schema_version WHERE version = $1",
             version
